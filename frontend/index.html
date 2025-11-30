@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Task Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Smart Task Analyzer</h1>
+            <p>Intelligently score and prioritize your tasks</p>
+        </header>
+        
+        <!-- Main grid layout for left/right sections -->
+        <main class="main-grid">
+            <!-- Left Side: Input Section -->
+            <section class="input-section">
+                <h2>Input Tasks</h2>
+                
+                <div class="input-tabs">
+                    <button id="form-tab" class="tab-button active">Form Input</button>
+                    <button id="json-tab" class="tab-button">JSON Input</button>
+                </div>
+                
+                <!-- Form for adding a single task to the list -->
+                <div id="form-input-panel" class="input-panel active">
+                    <form id="task-form">
+                        <div class="form-group">
+                            <label for="title">Title</label>
+                            <input type="text" id="title" name="title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="due_date">Due Date</label>
+                            <input type="date" id="due_date" name="due_date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="estimated_hours">Estimated Hours</label>
+                            <input type="number" id="estimated_hours" name="estimated_hours" min="0.5" step="0.5" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="importance">Importance (1-10)</label>
+                            <input type="range" id="importance" name="importance" min="1" max="10" value="5" required>
+                            <span id="importance-value">5</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="dependencies">Dependencies (comma-separated task IDs)</label>
+                            <input type="text" id="dependencies" name="dependencies" placeholder="e.g., 1, 2, 3">
+                        </div>
+                        <button type="submit" class="btn" id="form-submit-btn">Add Task</button>
+                    </form>
+                </div>
+                
+                <!-- Panel for bulk-loading tasks from JSON -->
+                <div id="json-input-panel" class="input-panel">
+                    <div class="form-group">
+                        <label for="json-tasks">Paste JSON Array of Tasks</label>
+                        <textarea id="json-tasks" rows="10" placeholder='[{"title": "Fix login bug", "due_date": "2025-11-30", "estimated_hours": 3, "importance": 8, "dependencies": []}]'></textarea>
+                    </div>
+                    <button id="load-json-btn" class="btn">Load Tasks</button>
+                </div>
+
+                <!-- Control Panel for Analysis -->
+                <div class="control-panel">
+                    <h3>Analysis Controls</h3>
+                    <div class="form-group">
+                        <label for="strategy">Sorting Strategy</label>
+                        <select id="strategy">
+                            <option value="smart_balance">Smart Balance</option>
+                            <option value="fastest_wins">Fastest Wins</option>
+                            <option value="high_impact">High Impact</option>
+                            <option value="deadline_driven">Deadline Driven</option>
+                        </select>
+                    </div>
+                    <button id="analyze-btn" class="btn btn-primary">Analyze Tasks</button>
+                    <button id="suggest-btn" class="btn btn-secondary">Get Suggestions</button>
+                </div>
+            </section>
+
+            <!-- Right Side: Output Section -->
+            <section class="output-section">
+                <h2>Task Analysis Results</h2>
+                
+                <div id="loading" class="loading-indicator hidden">
+                    <div class="spinner"></div>
+                    <p>Analyzing tasks...</p>
+                </div>
+                
+                <div id="error-message" class="error-message hidden"></div>
+                
+                <!-- Pagination Controls -->
+                <div id="pagination-controls" class="hidden">
+                    <div class="form-group">
+                        <label for="page-size">Results per page</label>
+                        <select id="page-size">
+                            <option value="4">4</option>
+                            <option value="6">6</option>
+                            <option value="8">8</option>
+                            <option value="10">10</option>
+                        </select>
+                    </div>
+                    <div class="pagination-buttons">
+                        <button id="prev-page-btn" class="btn" disabled>Previous</button>
+                        <span id="page-info" class="page-info-text">Page 1 of 1</span>
+                        <button id="next-page-btn" class="btn" disabled>Next</button>
+                    </div>
+                </div>
+                
+                <div id="results-container">
+                    <p class="empty-state">Add tasks and click "Analyze Tasks" to see your prioritized list.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
